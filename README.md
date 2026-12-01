@@ -1,7 +1,4 @@
-# Simulation_RD – Synthetische Generierung multivariater Lade-Zeitreihen
- Mithilfe der in den anderen ReadMe-Dateien beschriebenen Methodiken wird in simulation erst eine Ramp-Up Phase (RU) generiert,
- dann eine Stagnationsphase (SP) und abschließend eine Ramp-Down Phase (RD). Die RD wird in dieser Datei beschrieben.
- 
-Mithilfe der letzten Werte aus der ramp-up phase, die werte für die stagnante Phase identifiziert.
-Mit neareast_start_cluster wird zu der stagnanten phase eine passende ramp down phase ausgesucht.
+Synthetische Generierung multivariater Lade-Zeitreihen
+MIt diesem Package werden Methoden zur Simulation von Stromprofilen von Ladevorgängen bereitgestellt. Dies betrifft insbesondere die ramp-up-Phase und die stagnante Phase (konstanter Strom).
+Die Ramp-Down-Phase ist nur der Vollsändigkeit halber hinzugefügt, kann aber fehlerhaft sein (bzw. die zugrunde liegende Datenbasis ist zu gering). Deshalb für realistische Simulation der ramp-down-Phase (CV-Phase), könnte man batteriemodelle nutzen. Beispiel hierfür ist in [...](https://github.com/20Giant-CH/PyChargeModel_with_current) implementiert.
 
