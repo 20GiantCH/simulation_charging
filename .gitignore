@@ -1,0 +1,11 @@
+﻿.idea/
+dist/
+*.egg-info/
+__pycache__/
+results
+scripts
+tests
+simulation_charging_profile_current/.idea/
+simulation_charging_profile_current/__pycache__
+
+

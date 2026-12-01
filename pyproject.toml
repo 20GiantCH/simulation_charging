@@ -1,0 +1,36 @@
+[project]
+name = "simulation_charging_profile_current"
+version = "0.1.0"
+description = "Simulation von Stromprofilen fuer Ladephasen"
+authors = [{ name = "Gian Truöl", email = "Gian-Bruno.Truoel@hs-esslingen.de" }]
+readme = "README.md"
+requires-python = ">=3.12"
+
+dependencies = [
+    "pandas",
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "scikit-learn",
+    "GPy",
+    "paramz",
+    "six"
+]
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+# ✅ Nur echte Python-Pakete automatisch finden
+[tool.setuptools.packages.find]
+include = [
+    "simulation_charging_profile_current",
+    "utils"
+]
+
+# ✅ Data in diesem Package mitliefern
+[tool.setuptools.package-data]
+simulation_charging_profile_current = [
+    "data/**/*",
+    "docs/**/*"
+]

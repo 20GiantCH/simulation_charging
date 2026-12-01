@@ -1,0 +1,8 @@
+# Pinned packages for Python 3.11 compatible with GPy and Windows wheels
+numpy==1.26.4
+matplotlib==3.8.4
+scipy==1.11.4
+GPy==1.13.2
+paramz==0.9.6
+six>=1.16.0
+scikit-learn==1.6.1
