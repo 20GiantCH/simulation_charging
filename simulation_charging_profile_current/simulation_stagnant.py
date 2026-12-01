@@ -1718,8 +1718,7 @@ class Simulation_SP2:
             print(
                 f"[DEBUG] FINAL: Events-Ende={full_t[-1]:.2f} Currents-Ende={full_curr_times[-1]:.2f} Ziel={duration_seconds}")
 
-        if self.fault_type != 0:
-            full_currents_faulty = self._apply_fault(
+        full_currents_faulty = self._apply_fault(
                 full_currents
             )
         
