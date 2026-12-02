@@ -1187,7 +1187,10 @@ class Simulation_SP2:
             # cut_idx ist ein Event-Index (0..N-1)
             t_violation_sec = t_sec_full[cut_idx]
 
-            backoff = cut_time_factor * ma_window_seconds
+            backoff = min(
+                cut_time_factor * ma_window_seconds,
+                0.5 * t_violation_sec
+            )
             target_time_sec = max(0.0, t_violation_sec - backoff)
 
             # Suche letzten Event-Index mit Zeit <= target_time_sec
@@ -1647,7 +1650,10 @@ class Simulation_SP2:
                     # Jetzt sicher
                     t_violation = full_t[cut_idx]
 
-                    backoff = cut_time_factor * ma_window_seconds  # z.B. 2×30s = 60s zurück
+                    backoff = min(
+                        cut_time_factor * ma_window_seconds,
+                        0.5 * t_violation
+                    ) # z.B. 2×30s = 60s zurück
 
                     target_time = max(0.0, t_violation - backoff)  # minimale Zeit = 0
 
@@ -1831,12 +1837,10 @@ if __name__ == "__main__":
 
         # 2) Generator erstellen
         gen = Simulation_SP2(
-
             model_ckpt="../../ladekurvenanalyse/stagnant/artifacts_neural_hawkes/marked_neural_hawkes_bias15_total.pt",
             model_cfg="../../ladekurvenanalyse/stagnant/artifacts_neural_hawkes/nhp_config_marked_bias15_total.json",
             seq_length_file="sequence_lengths.npy",
             cluster_info_file="cluster_info.pkl"
-
         )
 
 
